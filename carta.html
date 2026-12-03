@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para mi Magi 🤍</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{
+    background:#1c0710;
+    background:linear-gradient(180deg,#1c0710 0%,#3b0a1c 50%,#1c0710 100%) fixed;
+    color:#f6e9e6;font-family:Georgia,serif;line-height:1.8;text-align:center;overflow-x:hidden}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;position:relative;z-index:1}
+  h1{font-size:2.2rem;color:#f4b6bf;margin-bottom:12px}
+  p{max-width:540px;font-size:1.15rem;margin:10px 0}
+  p em{color:#e58fa1}
+  .small{font-size:.9rem;opacity:.6;margin-top:30px}
+  .reveal{opacity:0;transform:translateY(24px);transition:all 1s}
+  .reveal.show{opacity:1;transform:none}
+  button{margin:10px;padding:14px 30px;border-radius:30px;border:0;
+    font-size:1.05rem;font-family:inherit;cursor:pointer;background:#8c1c3d;color:#fff;
+    box-shadow:0 4px 14px rgba(140,28,61,.55);transition:background .3s,transform .2s}
+  button:hover{background:#a8244b;transform:scale(1.04)}
+  button.spotify{background:#1db954;color:#000;font-size:1.2rem;box-shadow:0 4px 14px rgba(29,185,84,.35)}
+  button.spotify:hover{background:#22d160}
+  #carta{display:none}
+  #respuesta{display:none}
+  .heart{position:fixed;bottom:-30px;font-size:24px;animation:up 4s linear forwards;pointer-events:none;z-index:5}
+  @keyframes up{to{transform:translateY(-110vh);opacity:0}}
+
+  .star{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 3s infinite;z-index:0}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+  .ghost{position:fixed;font-size:26px;opacity:.25;animation:fl 9s ease-in-out infinite;z-index:0;pointer-events:none}
+  @keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-30px) rotate(6deg)}}
+
+  .portada{
+    width:170px;height:170px;object-fit:cover;border-radius:50%;
+    border:3px solid #b3365a;
+    box-shadow:0 0 24px rgba(179,54,90,.55);
+    margin-bottom:16px;
+    animation:bob 2.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .contador{font-size:1.3rem;color:#f4b6bf;margin-top:14px}
+  .fotos{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .fotos img{width:150px;height:200px;object-fit:cover;border-radius:12px;border:2px solid #b3365a;transform:rotate(-3deg)}
+  .fotos img:nth-child(2){transform:rotate(3deg)}
+
+  #lirios{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+  section p, section h1{text-shadow:0 0 6px #1c0710,0 0 12px #1c0710,0 0 18px #1c0710}
+</style>
+</head>
+<body>
+
+<canvas id="lirios" aria-hidden="true"></canvas>
+
+<section id="inicio">
+  <img class="portada" src="nsqk.jpg" alt="Para ti" onerror="this.style.display='none'">
+  <h1>Mi Magi 🤍</h1>
+  <p>Antes de empezar, dale click aquí. Se abrirá Spotify, dale play y vuelve aquí.</p>
+  <button class="spotify" onclick="empezar()">🎧 Click aquí</button>
+</section>
+
+<div id="carta">
+
+  <section class="reveal">
+    <p>Lucy, entre tantas personas te encontré a ti. Aún no nos vemos y hay tanta distancia entre nosotros,
+      pero al compartir momentos contigo logro sentir que no estamos tan lejos, siento que eres la persona que estuve esperando toda mi vida
+       y agradezco que se me haya dado ese privilegio de conocerte.</p>
+    <p class="contador" id="contador"></p>
+    <p class="small">Baja despacito ↓</p>
+  </section>
+
+  <section class="reveal">
+    <p>Nunca pensé que gracias a un servidor de Discord se me iba a alterar tanto el corazón y cambiar tanto la forma de pensar. Entré a mvp por pasar el rato y salí con la persona que hoy más quiero escuchar cada día.</p>
+    <p>Contigo aprendí que se puede extrañar a alguien que todavía no he abrazado. Que una llamada puede cambiarme el día entero, y que unas pocas palabras tuyas pueden calmarme más que cualquier otra cosa.</p>
+    <p>Me gusta que me digas que me extrañas, y me gusta que me digas que me quieres. Me gusta que me digas que soy importante para ti, y me gusta que me digas que te gusto. Me gusta todo de ti.</p>
+    <p>Pienso cada día en las cosas que me gustan ahora que estás en mi vida, pienso en cómo transformaste cosas que antes no me gustaban en cosas que ahora me encantan, algo tan simple como una llamada que se siente tan especial contigo.</p>
+  </section>
+
+  <section class="reveal">
+    <p>Tenemos costumbres distintas y una distancia que no podemos acortar por el momento. No prometo que sea fácil, pero sí prometo estar, responder, llamar y esforzarme siempre. Con la idea de que esto es solo una preparación en el camino hasta que nos veamos.</p>
+    <p>Mientras escribo esto siento cómo se acelera mi corazón, me recuerda a cuando escuché contigo <em>"UGH"</em>, se sintió bonito por las partes que resaltabas, realmente habla sobre quedarse esperando una respuesta, con el corazón acelerado y el celular en la mano pero sin respuesta.</p>
+    <p>Y sí, me acuerdo de la canción cada vez que pienso en nosotros, porque a mí también me late fuerte el corazón cada vez que te mando un mensaje hablando de lo nuestro, cada vez que envío un "te quiero", cada vez que te llamo, cada vez que te pienso.</p>
+    <p>Pero a diferencia de la canción, tú sí estás conmigo, respondes a mis sentimientos, me demuestras tu cariño y me llamas. Y por eso, aunque nos separe medio continente, te siento cerca cuando hablamos.</p>
+  </section>
+
+  <section class="reveal">
+    <p>Me dijiste que allá se acostumbra más a fijarse en el detalle, y tienes razón. Por eso quise tener estos detalles.</p>
+    <p>Siento que no es ni una décima parte de lo que realmente mereces, me gustaría darte el mundo yo mismo, no tengo lo suficiente ahora, no puedo llegar a tu puerta, pero sí puedo mandarte esto, y prometo que algún día llegaré yo mismo y te dedicaré todo lo que consiga con mi ambición.</p>
+    <p>Y, aunque sea ambicioso, contigo hasta lo pequeño es bonito y más que suficiente, el cómo te ríes cuando algo te da penita, tus expresiones como "apoco sí?" y esos silencios en llamada que no incomodan. Pues contigo hasta no decir nada se siente bien.</p>
+    <!-- Fotos
+    <div class="fotos"><img src="foto1.jpg" alt=""><img src="foto2.jpg" alt=""></div>
+    -->
+  </section>
+
+  <section class="reveal">
+    <p>Me gustas por cómo eres y por quién eres, tu sonrisa al hacerte reír, seguirme el tonteo al tirar indirectas y las innumerables cosas que te cuento al estar medio dormido.</p>
+    <p>Quiero seguir enamorándome cada día y quiero seguir conociéndote, de a poquito, pero en serio. Ya quiero conocer tu ciudad contigo de la mano. Quiero cenar contigo, quiero verte sin que sea a través de una pantalla. Y quiero que el día que nos veamos sea el mejor del año.</p>
+    <p>De verdad me gustaría preparar algo más grande, algo que te haga sentir verdaderamente especial, pero no tengo los recursos para hacerlo, y no quiero que pienses que no me esfuerzo por ti. Por eso te escribí esto, para que sepas que, aunque esté limitado, me esforzaré por nosotros.</p>
+    <p>Ojalá tuviera más tiempo, pero se me quedó en la cabeza lo que mencionaste sobre que allá hay quienes eligen hasta una fecha específica para dar el primer paso.</p>
+    <p>El número 4 es tu número favorito, es tu día y tu mes de nacimiento, me gustaría que fuera el número de nuestro aniversario también. Pero estarás ocupada, luego volverás con tu familia y no quisiera que el regalo te llegue de sorpresa con ellos presentes, poniéndote en una situación comprometida.</p>
+    <p>Entonces lo hice hoy, ya que para volver a tener la oportunidad de iniciar esto siendo un 4 sin que estés en casa con tu familia tendría que esperar mucho y realmente no podría aguantar tanto tiempo sin poder decir que soy tuyo "oficialmente".</p>
+  </section>
+
+  <section class="reveal">
+    <p>Aunque no sé si esto es lo que esperabas, o si es lo que querías recibir, o si es lo que querías que te dijera, sí sé que es lo que siento y lo que quiero. Y no quiero esperar más para decírtelo. Asi que perdóname si esto interrumpe tu día, tus estudios, tu plan para hoy.</p>
+    <p>Antes te lo dije de la manera "tradicional" de aquí, pero ahora te lo pregunto de la forma tradicional que hay allá, además con la esperanza de algún día llegar a ser lo que significa el término aquí:</p>
+    <h1>¿Puedo ser tu novio?</h1>
+    <div id="botones">
+      <button onclick="decirSi()">Si</button>
+      <button onclick="decirSi()">SI (pero en mayúsculas👻)</button>
+    </div>
+    <div id="respuesta">
+      <p>Realmente no te haces idea de lo feliz que me haces desde que te conozco, gracias por darme la oportunidad de quererte y, si no te molesta, me gustaría que en el futuro lo celebremos teniendo el 4 como fecha.</p>
+      <p>Ahora sí empieza la cuenta regresiva para vernos 🤍</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const PLAYLIST_ID = '0NxJrfcdRS0zKoEOT6xVjZ';
+  const SPOTIFY_APP = 'spotify:playlist:' + PLAYLIST_ID;
+  const SPOTIFY_WEB = 'https://open.spotify.com/playlist/' + PLAYLIST_ID;
+  const DESDE = new Date(2026, 6, 31); // 31 de julio de 2026 (los meses empiezan en 0)
+
+  for(let i=0;i<50;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=Math.random()*3+'s';
+    document.body.appendChild(s);
+  }
+  for(let i=0;i<6;i++){
+    const g=document.createElement('div');
+    g.className='ghost';
+    g.textContent='👻';
+    g.style.left=(8+i*17)+'vw';
+    g.style.top=(10+(i*37)%80)+'vh';
+    g.style.animationDelay=(i*1.4)+'s';
+    document.body.appendChild(g);
+  }
+
+  const hoy = new Date();
+  const hoy0 = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  const dias = Math.round((hoy0 - DESDE) / 86400000);
+  document.getElementById('contador').textContent =
+    'Hoy llevamos ' + dias + ' días conociéndonos 🤍, este contador seguirá aumentando hasta que nos veamos, y después seguirá aumentando mientras estemos juntos.';
+
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('show');
+  }), {threshold:.15});
+
+  function abrirSpotify(){
+    let abrio = false;
+    const marcar = () => { abrio = true; };
+    document.addEventListener('visibilitychange', marcar);
+    window.addEventListener('blur', marcar);
+    window.addEventListener('pagehide', marcar);
+
+    window.location.href = SPOTIFY_APP;
+
+    setTimeout(() => {
+      if (!abrio && !document.hidden) {
+        window.open(SPOTIFY_WEB, '_blank');
+      }
+    }, 1500);
+  }
+
+  function empezar(){
+    document.getElementById('carta').style.display = 'block';
+    document.querySelectorAll('.reveal').forEach(s => obs.observe(s));
+    setTimeout(() => document.getElementById('carta')
+      .scrollIntoView({behavior:'smooth'}), 300);
+    abrirSpotify();
+  }
+
+  function corazones(){
+    for(let i=0;i<40;i++){
+      const h=document.createElement('div');
+      h.className='heart';
+      h.textContent=['💖','❤️','🌹','✨'][i%4];
+      h.style.left=Math.random()*100+'vw';
+      h.style.animationDelay=Math.random()*2+'s';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),6500);
+    }
+  }
+
+  function decirSi(){
+    document.getElementById('botones').style.display='none';
+    document.getElementById('respuesta').style.display='block';
+    corazones();
+    iniciarLirios();
+  }
+</script>
+
+<!-- Animación -->
+<script>
+(() => {
+  const cv = document.getElementById('lirios');
+  const ctx = cv.getContext('2d');
+  const COL = ['#fff1f4','#f4b6bf','#e06c88','#b3365a','#ffc46b','#7fa67a','#4f7a58','#d9486e'];
+  let W, H, S, cw, ch, cols, rows, zb, chars, colr;
+
+  function medir(){
+    const dpr = window.devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    S = Math.min(W/115, H/140);
+    cw = Math.max(4, Math.min(7, S*1.1));
+    ch = cw*1.5;
+    cols = Math.ceil(W/cw); rows = Math.ceil(H/ch);
+    zb = new Float32Array(cols*rows);
+    chars = new Array(cols*rows);
+    colr = new Uint8Array(cols*rows);
+  }
+  addEventListener('resize', medir);
+  medir();
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = v => { v = clamp(v); return v*v*(3-2*v); };
+  const mix = (a,b,t) => a+(b-a)*t;
+
+  function punto(x, y, z, c, k){
+    const i = Math.floor((W/2 + x*S)/cw);
+    const j = Math.floor((H/2 + (y+38)*S)/ch);
+    if(i<0 || j<0 || i>=cols || j>=rows) return;
+    const n = j*cols+i;
+    if(z >= zb[n]){ zb[n]=z; chars[n]=c; colr[n]=k; }
+  }
+
+  function trazo(dx, dy){
+    const a = (Math.atan2(dy,dx)+Math.PI) % Math.PI;
+    if(a < .39 || a > 2.75) return '-';
+    if(a < 1.18) return '\\';
+    if(a < 1.96) return '|';
+    return '/';
+  }
+
+  const pasos = largo => Math.max(8, Math.ceil(largo*S/(cw*.55)));
+
+  function bez(a,b,c,t){
+    const m = 1-t;
+    return [m*m*a[0]+2*m*t*b[0]+t*t*c[0], m*m*a[1]+2*m*t*b[1]+t*t*c[1]];
+  }
+
+  function tallo(a,b,c,g,z){
+    const n = pasos(130);
+    let ant = a;
+    for(let i=1;i<=n*g;i++){
+      const p = bez(a,b,c,i/n);
+      const car = trazo(p[0]-ant[0], p[1]-ant[1]);
+      punto(p[0], p[1], z, car, 5);
+      punto(p[0]+1, p[1], z-1, car, 6);
+      ant = p;
+    }
+  }
+
+  function hoja(a,b,c,ancho,g,z){
+    const n = pasos(90), nv = pasos(ancho*2);
+    let ant = a;
+    for(let i=1;i<=n;i++){
+      const u = i/n, p = bez(a,b,c,u*g);
+      const dx = p[0]-ant[0], dy = p[1]-ant[1], d = Math.hypot(dx,dy)||1;
+      const w = Math.sin(Math.PI*u)*ancho*g;
+      for(let j=0;j<=nv;j++){
+        const v = j/nv*2-1;
+        const borde = Math.abs(v)>.8, nervio = Math.abs(v)<.12;
+        punto(p[0]-dy/d*w*v, p[1]+dx/d*w*v, z+(borde||nervio?1:0),
+          borde||nervio ? trazo(dx,dy) : ':', borde?5:6);
+      }
+      ant = p;
+    }
+  }
+
+  function lirio(cx,cy,R,tilt,roll,abre,z0){
+    const ct=Math.cos(tilt), st=Math.sin(tilt), cr=Math.cos(roll), sr=Math.sin(roll);
+    const proy = (x,y,z) => {
+      const y2 = y*ct - z*st, z2 = y*st + z*ct;
+      return [cx + x*cr - y2*sr, cy + x*sr + y2*cr, z0+z2];
+    };
+
+    for(let k=0;k<6;k++){
+      const ang = k*Math.PI/3 + .5;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      const dentro = k%2===0;
+      const ancho = R*(dentro ? .30 : .20) * mix(.65,1,abre);
+      const nu = pasos(R*1.3), nv = pasos(ancho*2.2);
+      let r = R*.05, h = 0, antes = [];
+
+      for(let i=0;i<=nu;i++){
+        const u = i/nu;
+        const phi = mix(.42-.75*u, .5+1.6*u*u, abre) + (dentro?0:.08*abre);
+        r += Math.sin(phi)*R*1.15/nu;
+        h += Math.cos(phi)*R*1.15/nu;
+        const w = ancho*Math.pow(Math.sin(Math.PI*Math.min(.99,Math.pow(u,.85))),.85);
+
+        for(let j=0;j<=nv;j++){
+          const v = j/nv*2-1;
+          const onda = Math.sin(u*22)*.035*R*Math.pow(Math.abs(v),4);
+          const p = proy(r*ca - w*v*sa, r*sa + w*v*ca,
+                         h + w*v*v*.45 + onda + (dentro?.4:0));
+          const a = antes[j] || proy(0,0,0);
+          const dir = trazo(p[0]-a[0], p[1]-a[1]);
+          const borde = Math.abs(v)>.86 || u>.96;
+          const nervio = Math.abs(v)<.09 && u<.85;
+          const azar = Math.abs(Math.sin(i*12.9898 + j*78.233 + k*37.7)*43758.5453)%1;
+          let c, col;
+
+          if(borde){ c = dir; col = 0; }
+          else if(nervio){ c = dir; col = u<.4 ? 5 : 3; }
+          else if(abre>.5 && u>.15 && u<.55 && Math.abs(v)<.6 && azar<.07){ c='*'; col=7; }
+          else {
+            c = u<.3 ? '%' : u<.6 ? '+' : Math.abs(v)>.5 ? ':' : '.';
+            col = u<.3 ? 3 : u<.65 ? 2 : 1;
+          }
+          punto(p[0], p[1], p[2]+(borde?.35:0), c, col);
+          antes[j] = p;
+        }
+      }
+    }
+
+    const e = ease((abre-.45)/.55);
+    if(e<=0) return;
+    for(let k=0;k<7;k++){
+      const ang = k*1.047 + .9, pistilo = k===6;
+      const abreE = pistilo ? .05 : .38;
+      const fin = u => proy(Math.cos(ang)*R*abreE*u*u,
+                            Math.sin(ang)*R*abreE*u*u,
+                            R*(pistilo?1.25:1.05)*u*e + 2);
+      const n = pasos(R*1.2);
+      let a = fin(0), p = a;
+      for(let i=1;i<=n;i++){
+        p = fin(i/n);
+        punto(p[0], p[1], p[2]+3, trazo(p[0]-a[0], p[1]-a[1]), pistilo?5:0);
+        a = p;
+      }
+      punto(p[0], p[1], p[2]+8, '@', pistilo?5:4);
+      if(!pistilo) punto(p[0]+cw/S, p[1], p[2]+8, '@', 4);
+    }
+  }
+
+  const FLORES = [
+    [-34,-87,15,1.35,-.45, 0, .2,  0],
+    [ 24,-93,14,1.40, .30,.08,.5,  0],
+    [  0,-78,21, .55, .05, 1, 0,  60],
+    [-30,-60,20, .75,-.60, 1, .8,120],
+    [ 31,-63,20, .70, .65, 1,1.4,180],
+    [-12,-42,19, .35,-.20, 1,2.0,240],
+    [ 18,-37,16, .60, .40,.9,2.6,300]
+  ];
+
+  let inicio = 0;
+  let ultimo = 0;
+
+  function cuadro(ahora){
+    requestAnimationFrame(cuadro);
+    if(ahora-ultimo < 40) return;
+    ultimo = ahora;
+    const t = Math.max(0, (ahora-inicio)/1000);
+    zb.fill(-1e9); chars.fill(null);
+
+    const g = ease(t/2.5);
+    const viento = Math.sin(t*.8)*1.6;
+
+    [[-52,-46,-18,-48,5],[50,-44,16,-50,5],[-45,-18,-24,-30,4],
+     [46,-14,22,-28,4],[-16,-80,-18,-45,3.5],[42,-80,14,-48,3.5]]
+    .forEach(([x,y,mx,my,w],i) =>
+      hoja([0,0], [mx,my], [x+viento*.7, y+Math.sin(t+i)], w, g, -300+i));
+
+    FLORES.forEach(([x,y,R,tilt,roll,max,ret,capa],i) => {
+      const sx = x + viento + Math.sin(t*1.3+i)*.6;
+      tallo([0,0], [x*.15,y*.55], [sx,y], g, -200+i);
+      tallo([0,0], [-x*.08,12], [-x*.3,27], g, -200+i);
+      const aparece = ease((t-1.8-ret*.6)/1.2);
+      if(!aparece) return;
+      const abre = ease((t-2.6-ret)/4) * max;
+      const respira = Math.sin(t*1.1+i)*.025*abre;
+      lirio(sx, y, R*aparece, tilt, roll+Math.sin(t*.9+i)*.03, abre+respira, capa);
+    });
+
+    if(g>.9){
+      for(let y=-2;y<=2;y+=.7)
+        for(let x=-7;x<=7;x+=.7) punto(x, y, 600, '=', 3);
+      [-1,1].forEach(l => {
+        hoja([0,0], [l*18,-13], [l*17,1], 2.5, 1, 610);
+        for(let u=0;u<=1;u+=.02){
+          const p = bez([0,1], [l*3,12], [l*13+viento, 23], u);
+          punto(p[0], p[1], 620, l<0?'/':'\\', 7);
+          punto(p[0]+1.5, p[1], 620, l<0?'/':'\\', 2);
+        }
+        for(let u=0;u<=6.28;u+=.08)
+          punto(l*(8+8*Math.cos(u)), -2+4.5*Math.sin(u), 640,
+                trazo(-8*Math.sin(u), l*4.5*Math.cos(u)), 2);
+      });
+      punto(0,0,700,'@',0);
+    }
+
+    ctx.clearRect(0,0,W,H);
+    ctx.font = 'bold ' + ch*1.1 + 'px Consolas, Menlo, monospace';
+    ctx.textBaseline = 'top';
+    for(let n=0;n<chars.length;n++){
+      if(!chars[n]) continue;
+      ctx.fillStyle = COL[colr[n]];
+      ctx.fillText(chars[n], (n%cols)*cw, Math.floor(n/cols)*ch);
+    }
+  }
+
+  let activo = false;
+  window.iniciarLirios = () => {
+    if(activo) return;
+    activo = true;
+    inicio = performance.now();
+    requestAnimationFrame(cuadro);
+  };
+})();
+</script>
+</body>
+</html>
